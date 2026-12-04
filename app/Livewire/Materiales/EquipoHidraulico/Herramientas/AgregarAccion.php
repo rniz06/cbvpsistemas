@@ -43,6 +43,11 @@ class AgregarAccion extends Component
                 $herramienta->update([
                     'operatividad_id' => 0,
                 ]);
+            case 4:
+                $herramienta->update([
+                    'operativo'       => false, # 0=FALSE->BAJA
+                    'operatividad_id' => 2, # 2=BAJA
+                ]);
                 break;
         }
         Comentario::create([

@@ -33,6 +33,8 @@ class Ficha extends Component
         return view('livewire.materiales.equipo-hidraulico.ficha', [
             'hidraulico' => VtHidraulico::findOrFail($this->hidraulico_id),
             'herramientas' => VtHidraulicoHerr::select('id_hidraulico_herr', 'tipo', 'marca', 'modelo', 'motor', 'operatividad')
+                ->where('operativo', 1) // Filtrar por operativos
+                ->whereIn('operatividad_id', [0, 1]) // 0=operativo 1=inoperativo 2=baja->este se omite del listado
                 ->where('hidraulico_id', $this->hidraulico_id)
                 ->orderBy('tipo', 'asc')
                 ->paginate($this->paginadoHerramientas, ['*'], 'herramientas_page'),

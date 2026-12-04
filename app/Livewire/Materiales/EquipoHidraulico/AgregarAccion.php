@@ -44,6 +44,11 @@ class AgregarAccion extends Component
                 $hidraulico->update([
                     'operatividad_id' => 0,
                 ]);
+            case 4:
+                $hidraulico->update([
+                    'operativo'       => false, # 0=FALSE->BAJA
+                    'operatividad_id' => 2, # 2=BAJA
+                ]);
                 break;
         }
         Comentario::create([

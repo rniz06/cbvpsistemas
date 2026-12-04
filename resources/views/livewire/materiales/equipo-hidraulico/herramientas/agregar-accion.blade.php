@@ -12,6 +12,9 @@
                         <option value="1">EN SERVICIO</option>
                         <option value="2">FUERA DE SERVICIO</option>
                         <option value="3">REPORTAR NOVEDAD</option>
+                        @can('Equipo Hidraulico Herramienta Dar De Baja')
+                            <option value="4">DAR DE BAJA</option>
+                        @endcan
                     </x-adminlte-select>
                 </div>
 

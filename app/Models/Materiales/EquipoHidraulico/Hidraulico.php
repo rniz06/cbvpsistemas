@@ -3,6 +3,7 @@
 namespace App\Models\Materiales\EquipoHidraulico;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Contracts\Auditable;
 
@@ -26,4 +27,9 @@ class Hidraulico extends Model implements Auditable
         'creadoPor',
         'actualizadoPor'
     ];
+
+    public function comentarios() : HasMany
+    {
+        return $this->hasMany(Comentario::class, 'hidraulico_id', 'id_hidraulico');    
+    }
 }
