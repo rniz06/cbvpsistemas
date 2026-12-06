@@ -6,6 +6,7 @@ use App\Exports\Excel\Cca\Reportes\ExcelHistoricosExport;
 use App\Exports\ExcelGenericoExport;
 use App\Exports\PdfGenericoExport;
 use App\Models\Admin\CompaniaGral;
+use App\Models\Cca\Servicios\Acontecimiento;
 use App\Models\Cca\Servicios\Clasificacion;
 use App\Models\Cca\Servicios\Servicio;
 use App\Models\Vistas\Cca\VtExistente;
@@ -27,11 +28,13 @@ class Historico extends Component
     public $compania_id;
     public $servicio_id;
     public $clasificacion_id;
+    public $acontecimiento_id;
 
     // Propiedades para los selects
     public $companias;
     public $servicios;
     public $clasificaciones;
+    public $acontecimientos;
 
     public $buscador = '';
     public $paginado = 15;
@@ -47,6 +50,7 @@ class Historico extends Component
             'compania_id',
             'servicio_id',
             'clasificacion_id',
+            'acontecimiento_id',
         ])) {
             $this->resetPage('historicos_page');
         }
@@ -61,6 +65,7 @@ class Historico extends Component
         $this->clasificaciones = Clasificacion::select('id_servicio_clasificacion', 'clasificacion', 'servicio_id')
             ->where('servicio_id', $this->servicio_id)
             ->get();
+        $this->acontecimientos = Acontecimiento::get(['id_acontecimiento', 'acontecimiento']);
     }
 
     // Método para actualizar las clasificaciones al seleccionar un servicio
@@ -123,6 +128,9 @@ class Historico extends Component
                 ->when($this->clasificacion_id, function ($query) {
                     return $query->where('clasificacion_id', $this->clasificacion_id);
                 })
+                ->when($this->acontecimiento_id, function ($query) {
+                    return $query->where('acontecimiento_id', $this->acontecimiento_id);
+                })
                 ->orderByDesc('fecha_alfa')
                 ->paginate($this->paginado, ['*'], 'historicos_page'),
         ]);
@@ -175,6 +183,9 @@ class Historico extends Component
             ->when($this->clasificacion_id, function ($query) {
                 return $query->where('clasificacion_id', $this->clasificacion_id);
             })
+            ->when($this->acontecimiento_id, function ($query) {
+                return $query->where('acontecimiento_id', $this->acontecimiento_id);
+            })
             ->orderByDesc('fecha_alfa')
             ->get();
     }
@@ -186,20 +197,20 @@ class Historico extends Component
         return Excel::download(new ExcelHistoricosExport($query), 'Historico.xlsx');
     }
 
-public function pdf()
-{
-    $pdf = Pdf::loadView('cca.reportes.pdf.historico', [
-        'fecha_desde' => $this->fecha_desde,
-        'fecha_hasta' => $this->fecha_hasta,
-        'historicos'  => $this->cargarDatosExport(),
-        'usuario'     => Auth::user(),
-    ]);
+    public function pdf()
+    {
+        $pdf = Pdf::loadView('cca.reportes.pdf.historico', [
+            'fecha_desde' => $this->fecha_desde,
+            'fecha_hasta' => $this->fecha_hasta,
+            'historicos'  => $this->cargarDatosExport(),
+            'usuario'     => Auth::user(),
+        ]);
 
-    return response()->streamDownload(
-        function () use ($pdf) {
-            echo $pdf->output();
-        },
-        'Historico.pdf'
-    );
-}
+        return response()->streamDownload(
+            function () use ($pdf) {
+                echo $pdf->output();
+            },
+            'Historico.pdf'
+        );
+    }
 }

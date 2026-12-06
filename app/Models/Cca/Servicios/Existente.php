@@ -34,6 +34,7 @@ class Existente extends Model implements Auditable
         'chofer_aux',
         'chofer_rentado',
         'estado_id',
+        'acontecimiento_id',
         'km_final',
         'desperfecto',
         'fecha_alfa',
@@ -87,5 +88,10 @@ class Existente extends Model implements Auditable
     public function enganchadoActual()
     {
         return $this->belongsTo(Enganchado::class, 'servicio_actual_id', 'id_servicio_existente');
+    }
+
+    public function acontecimiento()
+    {
+        return $this->belongsTo(Acontecimiento::class, 'acontecimiento_id', 'id_acontecimiento');
     }
 }

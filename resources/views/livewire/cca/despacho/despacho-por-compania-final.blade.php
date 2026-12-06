@@ -63,7 +63,7 @@
                 wire:model.blur="calle_referencia" />
 
             {{-- Movil --}}
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <x-adminlte-select name="movil_id" label="Móvil:" wire:model.blur="movil_id">
                     <option>-- Seleccionar --</option>
                     @forelse ($moviles as $movil)
@@ -99,6 +99,20 @@
             <x-adminlte-input type="number" name="cantidad_tripulantes" label="Tripulantes:"
                 placeholder="Cantidad de tripulantes..." fgroup-class="col-md-2"
                 wire:model.blur="cantidad_tripulantes" />
+
+            {{-- Acontecimiento --}}
+            @if ($acontecimientos->isNotEmpty())
+                <div class="col-md-2">
+                    <x-adminlte-select name="acontecimiento_id" label="Acontecimiento:"
+                        wire:model.blur="acontecimiento_id">
+                        <option>-- Seleccionar --</option>|
+                        @foreach ($acontecimientos as $a)
+                            <option value="{{ $a->id_acontecimiento ?? 'null' }}">
+                                {{ $a->acontecimiento ?? 'S/D' }}</option>
+                        @endforeach
+                    </x-adminlte-select>
+                </div>
+            @endif
 
             {{-- Botones --}}
             <div class="card-footer">

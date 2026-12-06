@@ -61,7 +61,21 @@
                 fgroup-class="col-md-7" oninput="this.value = this.value.toUpperCase()"
                 wire:model.blur="calle_referencia" />
 
-            {{-- BOTON DE RENTADO --}}
+            {{-- Acontecimiento --}}
+            @if ($acontecimientos->isNotEmpty())
+                <div class="col-md-2">
+                    <x-adminlte-select name="acontecimiento_id" label="Acontecimiento:"
+                        wire:model.blur="acontecimiento_id">
+                        <option>-- Seleccionar --</option>|
+                        @foreach ($acontecimientos as $a)
+                            <option value="{{ $a->id_acontecimiento ?? 'null' }}">
+                                {{ $a->acontecimiento ?? 'S/D' }}</option>
+                        @endforeach
+                    </x-adminlte-select>
+                </div>
+            @endif
+
+            {{-- BOTON DE DESPACHO 911 --}}
             <div class="form-group col-md-2 align-self-end">
                 <x-adminlte-button :label="$despacho_policia ? 'Cancelar 911' : 'Despachar desde 911'" :theme="$despacho_policia ? 'outline-secondary' : 'outline-warning'" :icon="$despacho_policia ? 'fas fa-times-circle' : 'fas fa-user-check'"
                     wire:click="depacho_por_policia" />

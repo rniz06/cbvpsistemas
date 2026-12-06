@@ -194,6 +194,11 @@
                     value="{{ $servicio->falsa_alarma ? 'SI' : 'NO' }}" fgroup-class="col-md-2" disabled />
             @endif
 
+            @if ($servicio->acontecimiento)
+                <x-adminlte-input name="" label="Acontecimiento:"
+                    value="{{ $servicio->acontecimiento ?? 'S/D' }}" fgroup-class="col-md-2" disabled />
+            @endif
+
             {{-- SERVICIOS ENCADENADOS --}}
             <div class="col-md-2">
 

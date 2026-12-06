@@ -46,6 +46,16 @@
                 </x-adminlte-select>
             </div>
 
+            <div class="col-md-2">
+                <x-adminlte-select name="acontecimiento_id" label="Acontecimientos:" wire:model.live.debounce.250ms="acontecimiento_id">
+                    <option>-- Seleccionar --</option>|
+                    @foreach ($acontecimientos as $a)
+                        <option value="{{ $a->id_acontecimiento ?? 'null' }}">
+                            {{ $a->acontecimiento ?? 'S/D' }}</option>
+                    @endforeach
+                </x-adminlte-select>
+            </div>
+
         </div>
     </x-card.card-filtro>
 

@@ -3,6 +3,7 @@
 namespace App\Livewire\Cca\Despacho;
 
 use App\Models\Admin\CiudadGral;
+use App\Models\Cca\Servicios\Acontecimiento;
 use App\Models\Cca\Servicios\Clasificacion;
 use App\Models\Cca\Servicios\Existente;
 use App\Models\Cca\Servicios\Servicio;
@@ -22,11 +23,11 @@ class DespachoPorCompaniaFinal extends Component
     public $compania;
 
     // Propiedades para los select de las vistas
-    public $servicios, $clasificaciones, $ciudades, $moviles, $acargoDetalles;
+    public $servicios, $clasificaciones, $ciudades, $moviles, $acargoDetalles, $acontecimientos;
 
     // Propiedades para el formulario
     #[Validate]
-    public $servicio_id, $clasificacion_id, $informacion_servicio, $ciudad_id, $calle_referencia, $movil_id, $acargo, $acargo_rentado = false, $chofer, $chofer_rentado = false, $cantidad_tripulantes;
+    public $servicio_id, $clasificacion_id, $informacion_servicio, $ciudad_id, $calle_referencia, $movil_id, $acargo, $acargo_rentado = false, $chofer, $chofer_rentado = false, $cantidad_tripulantes, $acontecimiento_id;
 
     public function mount(GralVtCompania $compania)
     {
@@ -42,6 +43,7 @@ class DespachoPorCompaniaFinal extends Component
         $this->moviles = VtMayor::select('id_movil', 'movil', 'tipo')
             ->where([['compania_id', $compania->id_compania], ['operativo', 1]])->get();
         $this->acargoDetalles = VtPersonales::where('codigo', $this->acargo)->first();
+        $this->acontecimientos = Acontecimiento::activo()->get(['id_acontecimiento', 'acontecimiento']);
     }
 
     public function updatedServicioId($value)
@@ -69,6 +71,7 @@ class DespachoPorCompaniaFinal extends Component
             'cantidad_tripulantes' => ['required', 'min_digits:1', 'max_digits:11'],
         ];
     }
+
     // Personalizar errores de validacion
     public function messages()
     {
@@ -148,6 +151,7 @@ class DespachoPorCompaniaFinal extends Component
             'chofer_aux' => $chofer_aux ?? null,
             'chofer_rentado' => $this->chofer_rentado ?? null,
             'estado_id' => 3, // Estado: Movil Despachado
+            'acontecimiento_id' => $this->acontecimiento_id,
             'fecha_cia' => now(),
             'fecha_movil' => now(),
             'creadoPor' => Auth::id()
