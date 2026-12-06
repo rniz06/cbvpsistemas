@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Materiales\EquipoHidraulico;
 
+use App\Exports\Pdf\Materiales\Hidraulico\ReporteHidraulicoInspeccionExport;
 use App\Models\Vistas\Materiales\VtHidraulico;
 use App\Models\Vistas\Materiales\VtHidraulicoComentario;
 use App\Models\Vistas\Materiales\VtHidraulicoHerr;
@@ -58,5 +59,10 @@ class Ficha extends Component
     public function mostrarFormEditarFicha()
     {
         $this->mostrarFormEditarFicha = true;
+    }
+
+    public function reporteFichaInpeccion($hidraulico_id)
+    {
+        return (new ReporteHidraulicoInspeccionExport($hidraulico_id))->download();
     }
 }

@@ -5,6 +5,11 @@
                 icon="fas fa-{{ $mostrarFormEditarFicha ? 'minus' : 'plus' }}" theme="outline-warning"
                 wire:click="$toggle('mostrarFormEditarFicha')" />
         @endcan
+
+        @can('Mayor Reporte Ficha Inspeccion')
+            <x-adminlte-button class="btn-sm ml-2" type="button" label="Ficha de Inspección" icon="far fa-file-pdf"
+                theme="outline-secondary" wire:click="reporteFichaInpeccion({{ $hidraulico->id_hidraulico }})" />
+        @endcan
     </h4>
     <div class="row">
         <x-callout.ficha colClass="col-md-2 col-sm-6 mb-3"
